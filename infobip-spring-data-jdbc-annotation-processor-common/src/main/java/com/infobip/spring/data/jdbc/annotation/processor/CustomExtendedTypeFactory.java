@@ -32,6 +32,8 @@ import org.springframework.util.StringUtils;
 public class CustomExtendedTypeFactory extends ExtendedTypeFactory {
 
     public static final String IS_EMBEDDED_DATA_KEY = "isEmbedded";
+    public static final String COLUMN_PREFIX_DATA_KEY = "columnPrefix";
+    public static final String EMBEDDED_PROPERTY_DATA_KEY = "embeddedProperty";
 
     private static final String AGGREGATE_REFERENCE_TYPE_NAME =
             "org.springframework.data.jdbc.core.mapping.AggregateReference";
@@ -183,8 +185,9 @@ public class CustomExtendedTypeFactory extends ExtendedTypeFactory {
                                            prefixedName,
                                            embeddedProperty.getType());
 
-        prefixedProperty.getData().put("columnPrefix", prefix);
         prefixedProperty.getData().putAll(embeddedProperty.getData());
+        prefixedProperty.getData().put(COLUMN_PREFIX_DATA_KEY, prefix);
+        prefixedProperty.getData().put(EMBEDDED_PROPERTY_DATA_KEY, embeddedProperty);
 
         return prefixedProperty;
     }
