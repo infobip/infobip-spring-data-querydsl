@@ -216,6 +216,18 @@ public class SpringDataJdbcAnnotationProcessorTest {
     }
 
     @Test
+    void shouldUseColumnAnnotationOfEmbeddedClass() {
+        // given
+        var givenSource = givenSource(EntityWithEmbeddedColumn.class);
+
+        // when
+        var actual = whenCompile(givenSource);
+
+        // then
+        thenShouldGenerateSourceFile(actual, QEntityWithEmbeddedColumn.class);
+    }
+
+    @Test
     void shouldGenerateMatchWithPrefixedPlayers() {
         // given
         var givenSource = givenSource(Match.class);
